@@ -19,6 +19,11 @@ header{padding:70px 0 40px}
 h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin-top:14px;max-width:900px}
 h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 header p{color:var(--doux);font-size:1.1rem;max-width:560px;margin-top:18px}
+.entete{display:grid;grid-template-columns:1fr minmax(260px,400px);align-items:center;gap:20px}
+#logo3d{height:340px;opacity:0;transition:opacity .8s}
+#logo3d.pret{opacity:1}
+#logo3d canvas{display:block;width:100%;height:100%}
+@media(max-width:760px){.entete{grid-template-columns:1fr}#logo3d{height:220px;order:-1;margin-bottom:-10px}}
 
 /* Projet vedette */
 .vedette{display:grid;grid-template-columns:1.3fr .7fr;background:#0B1020;color:#E7ECF5;border-radius:28px;overflow:hidden;margin-bottom:22px}
@@ -60,11 +65,21 @@ footer a{color:var(--encre);font-weight:600}
 </head>
 <body>
 
-<header class="c">
-  <p class="sur">Création de sites internet</p>
-  <h1>Des sites qui donnent <span>envie d'appeler.</span></h1>
-  <p>Artisans, commerces, associations, indépendants : je conçois des sites modernes, rapides et pensés pour le téléphone. Voici quelques réalisations.</p>
+<header class="c entete">
+  <div>
+    <p class="sur">Création de sites internet</p>
+    <h1>Des sites qui donnent <span>envie d'appeler.</span></h1>
+    <p>Artisans, commerces, associations, indépendants : je conçois des sites modernes, rapides et pensés pour le téléphone. Voici quelques réalisations.</p>
+  </div>
+  <div id="logo3d" role="img" aria-label="Logo : un curseur qui clique et fait naître des ondes de couleur"></div>
 </header>
+<script type="importmap">
+{"imports":{
+  "three":"https://unpkg.com/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"
+}}
+</script>
+<script type="module" src="logo-clic.js"></script>
 
 <main class="c">
   <article class="vedette">
